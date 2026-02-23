@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+
+</head>
+<body>
+    <h1>Exemplo de Alert, confirma e prompt</h1>
+    <button onclick="mostrarAlerta()">Clique aqui</button>
+<script>
+    function mostrarAlerta() {
+        //EXIBE UM ALERTA SIMPLES
+        alert("Bem-vindo à nossa pagína");
+
+        // EXIBE UMA CAIXA D ECONFIMAÇÃO
+        let resposta = confirm("Você desejar continuar?")
+
+        if (resposta){
+            // SE O USUARIO CLICAR EM "OK" PEDE O NOME DELE 
+            let nome = prompt("Qual é o seu nome? ");
+
+            if(nome){
+                alert(`Olá, ${nome}! Seja bem-vindo!`);
+            } else {
+                alert("Você não digitou um nome");
+            }
+        } else {
+            alert("Você escolheu sair");
+        }
+    }
+</script>    
+</body>
+</html>

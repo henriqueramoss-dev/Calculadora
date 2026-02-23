@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora Chave</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        background: linear-gradient(135deg, #0f172a, #020617);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 0 25px rgba(0,0,0,0.6);
+        width: 320px;
+        text-align: center;
+        animation: aparecer 0.6s ease;
+    }
+
+    @keyframes aparecer {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        font-weight: 500;
+        letter-spacing: 1px;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 12px;
+        margin: 8px 0;
+        border-radius: 8px;
+        border: none;
+        outline: none;
+        background: rgba(255,255,255,0.08);
+        color: white;
+        font-size: 15px;
+        transition: 0.3s;
+    }
+
+    input:focus, select:focus {
+        background: rgba(255,255,255,0.15);
+        box-shadow: 0 0 8px #3b82f6;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #3b82f6, #2563eb);
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 15px #3b82f6;
+    }
+
+    #resultado {
+        margin-top: 20px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #22c55e;
+        min-height: 24px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Calculadora</h2>
+
+    <input type="number" id="num1" placeholder="Primeiro número">
+    <input type="number" id="num2" placeholder="Segundo número">
+
+    <select id="operacao">
+        <option value="+">Soma (+)</option>
+        <option value="-">Subtração (-)</option>
+        <option value="*">Multiplicação (*)</option>
+        <option value="/">Divisão (/)</option>
+    </select>
+
+    <button onclick="calcular()">Calcular</button>
+
+    <div id="resultado"></div>
+</div>
+
+<script>
+const calcularOperacao = (n1, n2, op) => {
+    switch(op) {
+        case "+": return n1 + n2;
+        case "-": return n1 - n2;
+        case "*": return n1 * n2;
+        case "/": return n2 !== 0 ? n1 / n2 : "Erro: divisão por zero";
+    }
+};
+
+const calcular = () => {
+    const n1 = Number(document.getElementById("num1").value);
+    const n2 = Number(document.getElementById("num2").value);
+    const op = document.getElementById("operacao").value;
+
+    const resultado = calcularOperacao(n1, n2, op);
+
+    document.getElementById("resultado").innerText = "Resultado: " + resultado;
+};
+</script>
+
+</body>
+</html>
